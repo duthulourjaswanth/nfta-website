@@ -44,24 +44,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=8" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=9" />
 </head>
 <body>
 
-  <!-- ============ PRELOADER ============ -->
-  <div class="preloader" id="preloader">
-    <div class="preloader__word">
-      <span>N</span><span>F</span><span>T</span><span>A</span>
-    </div>
-    <div class="preloader__bar"><i></i></div>
-  </div>
 
   <a class="skip" href="#top">Skip to content</a>
 
   <!-- ============ NAV ============ -->
-  <header class="nav nav--light" id="nav">
+  <header class="nav" id="nav">
     <a href="#top" class="nav__brand" aria-label="NFTA home">
       <svg class="nav__mark" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
         <path d="M2 9h2v6H2zM20 9h2v6h-2zM5 7h2v10H5zM17 7h2v10h-2zM8 11h8v2H8z" fill="currentColor"/>
@@ -81,32 +74,38 @@
   </header>
 
   <!-- ============ HERO ============ -->
-  <section class="hero2" id="top" data-cms-show="home.hero.show">
-    <div class="hero2__inner">
-      <div class="hero2__text">
+  <section class="hero" id="top" data-cms-show="home.hero.show">
+    <div class="hero__main">
+      <div class="hero__copy">
         <p class="eyebrow" data-cms="text:home.hero.eyebrow">India's Premier Personal Trainer Academy</p>
-        <h1 class="hero2__title"><span data-cms="text:home.hero.titlePre">Become The</span> <span class="accent" data-cms="text:home.hero.titleAccent">Coach</span> <span data-cms="text:home.hero.titlePost">They Trust</span></h1>
-        <p class="hero2__sub" data-cms="text:home.hero.sub">A career in fitness takes more than a certificate — it takes real skill. NFTA trains personal trainers, nutritionists, and contest-prep coaches through science-backed certifications, led by an International Master Trainer.</p>
-        <div class="hero2__cta">
-          <a href="contact.html" class="btn btn--solid" data-cms="text:home.hero.ctaPrimaryLabel|href:home.hero.ctaPrimaryLink">Enquire Now <span class="btn__arrow">↗</span></a>
+        <h1 class="hero__title"><span data-cms="text:home.hero.titlePre">Become The</span> <span data-cms="text:home.hero.titleAccent">Coach</span> <span data-cms="text:home.hero.titlePost">They Trust</span></h1>
+        <p class="hero__sub" data-cms="text:home.hero.sub">A career in fitness takes more than a certificate — it takes real skill.</p>
+        <div class="hero__cta">
+          <a href="contact.html" class="btn btn--solid" data-cms="text:home.hero.ctaPrimaryLabel|href:home.hero.ctaPrimaryLink">Enquire Now</a>
           <a href="courses.html" class="btn btn--outline" data-cms="text:home.hero.ctaSecondaryLabel|href:home.hero.ctaSecondaryLink">Browse Courses</a>
         </div>
-        <div class="hero2__trust" data-cms-list="home.hero.stats">
-          <div class="hero2__stat" data-cms-item><b data-cms="text:value">2500+</b><span data-cms="text:label">Trainers certified</span></div>
-        </div>
       </div>
-
-      <div class="hero2__visual">
-        <div class="hero2__accent" aria-hidden="true"></div>
-        <figure class="hero2__img">
-          <img data-cms="src:home.hero.image" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80&auto=format&fit=crop" alt="NFTA coach guiding a client through a lift" />
-        </figure>
-        <div class="hero2__badge">
+      <figure class="hero__photo">
+        <img data-cms="src:home.hero.image" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80&auto=format&fit=crop" alt="NFTA coach guiding a client through a lift" />
+        <figcaption class="hero__badge">
           <b data-cms="text:home.hero.badgeTitle">Founder-led</b>
           <span data-cms="text:home.hero.badgeSub">by Intl. Master Trainer "Sharu"</span>
-        </div>
-      </div>
+        </figcaption>
+      </figure>
     </div>
+
+    <nav class="board" aria-label="Courses and fees">
+      <div class="board__inner" data-cms-list="home.pricing.plans">
+        <a class="board__row" href="courses.html" data-cms-item data-cms="href:ctaLink">
+          <div><h3 data-cms="text:title">Certified Personal Trainer</h3><p data-cms="text:priceNote">12-week course</p></div>
+          <strong data-cms="text:price">₹30,000</strong>
+        </a>
+      </div>
+    </nav>
+  </section>
+
+  <section class="facts" aria-label="NFTA in numbers" data-cms-list="home.hero.stats">
+    <div class="stat" data-cms-item><b data-cms="text:value">2500+</b><span data-cms="text:label">Trainers certified</span></div>
   </section>
 
   <!-- ============ MARQUEE STATS ============ -->
@@ -120,20 +119,8 @@
   </section>
 
   <!-- ============ WHERE SCIENCE IS APPLIED ============ -->
-  <section class="forged" id="about" data-cms-show="home.science.show">
-    <div class="forged__gallery">
-      <figure class="forged__img forged__img--a" data-parallax="-40">
-        <img data-cms="src:home.science.images.0.src|alt:home.science.images.0.alt" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop" alt="Athlete training with weights" />
-      </figure>
-      <figure class="forged__img forged__img--b" data-parallax="30">
-        <img data-cms="src:home.science.images.1.src|alt:home.science.images.1.alt" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&q=80&auto=format&fit=crop" alt="Strength coaching session" />
-      </figure>
-      <figure class="forged__img forged__img--c" data-parallax="-25">
-        <img data-cms="src:home.science.images.2.src|alt:home.science.images.2.alt" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop" alt="Trainer demonstrating a lift" />
-      </figure>
-    </div>
-
-    <div class="forged__copy">
+  <section class="science" id="about" data-cms-show="home.science.show">
+    <div class="science__copy">
       <h2 class="h-section" data-reveal>
         <span data-cms="text:home.science.headingPre">Where</span> <span class="accent" data-cms="text:home.science.headingAccent">Science</span> <span data-cms="text:home.science.headingSuffix">Is Applied</span>
       </h2>
@@ -143,9 +130,14 @@
         front of you, and what to do when the textbook answer doesn't fit the person you're
         training.
       </p>
-      <ul class="forged__points" data-cms-list="home.science.points">
+      <ul class="science__points" data-cms-list="home.science.points">
         <li data-reveal data-cms-item><b data-cms="text:title">Case-based correction.</b> <span data-cms="text:body">Spot and fix form errors the way you'll actually meet them: mid-session, under pressure.</span></li>
       </ul>
+    </div>
+    <div class="science__gallery">
+      <figure><img data-cms="src:home.science.images.0.src|alt:home.science.images.0.alt" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop" alt="Athlete training with weights" /></figure>
+      <figure><img data-cms="src:home.science.images.1.src|alt:home.science.images.1.alt" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&q=80&auto=format&fit=crop" alt="Strength coaching session" /></figure>
+      <figure><img data-cms="src:home.science.images.2.src|alt:home.science.images.2.alt" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop" alt="Trainer demonstrating a lift" /></figure>
     </div>
   </section>
 
@@ -161,7 +153,7 @@
       </p>
     </div>
 
-    <div class="prog-grid" data-cms-list="home.programs.cards">
+    <div class="prog-list" data-cms-list="home.programs.cards">
       <article class="prog" data-card data-cms-item data-cms="class:tag:prog--soon">
         <div class="prog__img">
           <img data-cms="src:image" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&q=80&auto=format&fit=crop" alt="" />
@@ -191,8 +183,7 @@
 
     <div class="founder__grid">
       <figure class="founder__photo" data-tilt>
-        <img data-cms="src:home.founder.photo" src="assets/img/founder-sharu.jpg" alt="Saravanan Sharu Hariram, Founder and Chief Training Officer of NFTA" style="background:#000"
-             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22625%22%3E%3Crect width=%22500%22 height=%22625%22 fill=%22%23000%22/%3E%3Ctext x=%2250%25%22 y=%2248%25%22 fill=%22%23e01e1e%22 font-family=%22Arial%22 font-size=%2242%22 font-weight=%22bold%22 text-anchor=%22middle%22%3ESHARU%3C/text%3E%3Ctext x=%2250%25%22 y=%2255%25%22 fill=%22%23888%22 font-family=%22Arial%22 font-size=%2215%22 text-anchor=%22middle%22%3Esave founder-sharu.jpg%3C/text%3E%3C/svg%3E'" />
+        <img data-cms="src:home.founder.photo" src="assets/img/founder-sharu.jpg" alt="Saravanan Sharu Hariram, Founder and Chief Training Officer of NFTA" />
         <figcaption>
           <strong data-cms="text:home.founder.name">"Sharu" Saravanan Hariram</strong>
           <span data-cms="text:home.founder.role">Founder &amp; Chief Training Officer</span>
@@ -351,7 +342,6 @@
   <script type="module" src="assets/js/site-render.js"></script>
   <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

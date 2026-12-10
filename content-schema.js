@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT = {
         { id: 'stat2', value: '2007', label: 'Coaching since' },
         { id: 'stat3', value: '3', label: 'Certifications' }
       ],
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80&auto=format&fit=crop',
       badgeTitle: 'Founder-led',
       badgeSub: 'by Intl. Master Trainer "Sharu"'
     },
@@ -572,7 +572,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1600&q=80&auto=format&fit=crop',
       eyebrow: 'Practitioners, not just instructors',
       titlePre: 'Our',
       titleAccent: 'Trainers',

@@ -182,6 +182,11 @@ function bind(root, ctx) {
     applyField(el, ctx);
   });
   if (root.hasAttribute && root.hasAttribute('data-cms')) applyField(root, ctx);
+
+  // A rupee sign only belongs in front of a number, not "Enquire".
+  root.querySelectorAll('.course__price .cur').forEach((el) => {
+    el.hidden = !/^\s*\d/.test(el.nextElementSibling?.textContent || '');
+  });
 }
 
 function duplicateMarquee() {
