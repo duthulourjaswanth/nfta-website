@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT = {
         { id: 'stat2', value: '2007', label: 'Coaching since' },
         { id: 'stat3', value: '3', label: 'Certifications' }
       ],
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80&auto=format&fit=crop',
+      image: 'assets/img/hero-founder.jpg',
       badgeTitle: 'Founder-led',
       badgeSub: 'by Intl. Master Trainer "Sharu"'
     },
@@ -87,9 +87,9 @@ export const DEFAULT_CONTENT = {
       headingSuffix: 'Is Applied',
       lead: "Most fitness education stops at \"here's the muscle, here's the exercise.\" NFTA goes further: into <em>why</em> a movement works, how to adjust it for a real client in front of you, and what to do when the textbook answer doesn't fit the person you're training.",
       images: [
-        { id: 'img1', src: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop', alt: 'Athlete training with weights' },
-        { id: 'img2', src: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&q=80&auto=format&fit=crop', alt: 'Strength coaching session' },
-        { id: 'img3', src: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop', alt: 'Trainer demonstrating a lift' }
+        { id: 'img1', src: 'assets/img/team-sci.jpg', alt: 'An NFTA training batch with Sharu after a field session' },
+        { id: 'img2', src: 'assets/img/cert-sci.jpg', alt: 'Sharu presenting an NFTA certification to a graduating trainer' },
+        { id: 'img3', src: 'assets/img/stage-sci.jpg', alt: 'Sharu competing on the bodybuilding stage' }
       ],
       points: [
         { id: 'p1', title: 'Case-based correction.', body: "Spot and fix form errors the way you'll actually meet them: mid-session, under pressure." },
@@ -103,11 +103,17 @@ export const DEFAULT_CONTENT = {
       headingAccent: 'Programs',
       sub: 'Every NFTA certification is built to do one thing: prepare you to actually coach — not just pass a test. Pick the path that matches where you want your career to go.',
       cards: [
-        { id: 'c1', image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&q=80&auto=format&fit=crop', title: 'Certified Personal Trainer', desc: 'Exercise science, movement, and client programming that holds up outside the classroom.', link: 'courses-personal-trainer.html', tag: '' },
-        { id: 'c2', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80&auto=format&fit=crop', title: 'Weight Loss Nutritionist', desc: 'Coach nutrition with evidence, not fads — for clients who need results, not trends.', link: 'courses-weight-loss-nutritionist.html', tag: '' },
-        { id: 'c3', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700&q=80&auto=format&fit=crop', title: 'Contest-Prep & Transformation', desc: 'Competition-day programming, posing, and peak-week protocols for physique athletes.', link: 'courses-contest-prep.html', tag: '' },
-        { id: 'c4', image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=80&auto=format&fit=crop', title: 'Personal Yoga Trainer', desc: 'A practical yoga certification for coaches who want to teach with real understanding.', link: '', tag: 'Launching soon' }
+        { id: 'c1', image: 'assets/img/team-prog.jpg', title: 'Certified Personal Trainer', desc: 'Exercise science, movement, and client programming that holds up outside the classroom.', link: 'courses-personal-trainer.html', tag: '' },
+        { id: 'c2', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&h=875&fit=crop&q=80&auto=format&fit=crop', title: 'Weight Loss Nutritionist', desc: 'Coach nutrition with evidence, not fads — for clients who need results, not trends.', link: 'courses-weight-loss-nutritionist.html', tag: '' },
+        { id: 'c3', image: 'assets/img/stage-prog.jpg', title: 'Contest-Prep & Transformation', desc: 'Competition-day programming, posing, and peak-week protocols for physique athletes.', link: 'courses-contest-prep.html', tag: '' },
+        { id: 'c4', image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&h=875&fit=crop&q=80&auto=format&fit=crop', title: 'Personal Yoga Trainer', desc: 'A practical yoga certification for coaches who want to teach with real understanding.', link: '', tag: 'Launching soon' }
       ]
+    },
+    tagline: {
+      show: true,
+      // Two lines minimum; the reveal lights one word at a time on scroll.
+      line1: 'Certification is the easy part.',
+      line2: 'We train you to coach the person standing in front of you.'
     },
     founder: {
       show: true,
@@ -196,7 +202,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-stage.jpg',
       eyebrow: 'Nutrition & Fitness Trainers Alliance',
       titlePre: 'About',
       titleAccent: 'NFTA',
@@ -206,13 +212,13 @@ export const DEFAULT_CONTENT = {
       show: true,
       headingPre: 'Our',
       headingAccent: 'Story',
-      image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&q=80&auto=format&fit=crop',
+      image: 'assets/img/team-story.jpg',
       lead: 'NFTA was founded in 2023 by Saravanan "Sharu" Hariram — a trainer, sports nutritionist, and competitive bodybuilder who saw a gap in Indian fitness education: too many certifications taught theory disconnected from what coaching a real client actually requires.',
       body: 'NFTA was built to close that gap — combining scientific grounding with the applied, hands-on skill that coaching demands. The journey started earlier, in 2007, when Sharu began certifying trainers in South India; since then he has empowered <b>2,500+ trainers</b> to build real careers in a fast-evolving industry.'
     },
     founderFeature: {
       show: true,
-      photo: 'assets/img/founder-sharu.jpg',
+      photo: 'assets/img/founder-tall.jpg',
       badge: 'International Master Trainer',
       eyebrow: 'About the Founder & Trainer',
       name: '"Sharu" Saravanan Hariram',
@@ -265,7 +271,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-team-2.jpg',
       eyebrow: 'Certification Programs',
       titlePre: 'Choose Your',
       titleAccent: 'Path',
@@ -276,7 +282,7 @@ export const DEFAULT_CONTENT = {
       items: [
         {
           id: 'row-pt',
-          image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80&auto=format&fit=crop',
+          image: 'assets/img/team-course.jpg',
           tag: '12-week course · International standard',
           title: 'Certified Personal Trainer',
           desc: "This isn't a course that teaches you to count reps. It trains you to assess a client, design a program around their actual limitations, and adjust it when the plan meets reality.",
@@ -291,7 +297,7 @@ export const DEFAULT_CONTENT = {
         },
         {
           id: 'row-wl',
-          image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=80&auto=format&fit=crop',
+          image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&h=600&fit=crop&q=80&auto=format&fit=crop',
           tag: '4-month course · 24 modules',
           title: 'Certified Weight Loss Nutritionist',
           desc: "Weight loss advice is everywhere, and most of it doesn't hold up past week two. Learn to build sustainable, evidence-based strategies — and coach clients through the part that actually determines results: staying consistent.",
@@ -306,7 +312,7 @@ export const DEFAULT_CONTENT = {
         },
         {
           id: 'row-cp',
-          image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80&auto=format&fit=crop',
+          image: 'assets/img/stage-course.jpg',
           tag: 'Speciality certification',
           title: 'Contest-Prep & Body Transformation Expert',
           desc: 'Coaching a physique athlete through competition prep is a different skill from general personal training — different timelines, different stakes, no room for guesswork. Learn to coach that process from off-season through peak week.',
@@ -347,7 +353,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-team.jpg',
       eyebrow: '12-week course · ₹30,000 · Online / Offline / Hybrid',
       titlePre: 'Certified Personal',
       titleAccent: 'Trainer',
@@ -422,7 +428,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-founder.jpg',
       eyebrow: '4-month course · 24 modules · ₹40,000',
       titlePre: 'Weight Loss',
       titleAccent: 'Nutritionist',
@@ -497,7 +503,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-stage.jpg',
       eyebrow: 'Speciality certification · Taught by an International Bodybuilder',
       titlePre: 'Contest-Prep &',
       titleAccent: 'Transformation',
@@ -572,7 +578,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-team.jpg',
       eyebrow: 'Practitioners, not just instructors',
       titlePre: 'Our',
       titleAccent: 'Trainers',
@@ -607,9 +613,9 @@ export const DEFAULT_CONTENT = {
       headingPre: 'What You Learn',
       headingAccent: 'From Them',
       members: [
-        { id: 'm1', image: 'https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=600&q=80&auto=format&fit=crop', title: 'Applied Coaching', tag: 'Personal Training', body: 'Program design that adapts to the client in front of you, not a generic template.' },
-        { id: 'm2', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80&auto=format&fit=crop', title: 'Evidence-Based Nutrition', tag: 'Weight Loss Coaching', body: 'Coaching conversations and meal strategy grounded in evidence, without fad-diet language.' },
-        { id: 'm3', image: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80&auto=format&fit=crop', title: 'Contest Prep', tag: 'Physique Coaching', body: 'Structured, deadline-driven coaching for competitors, from off-season through peak week.' }
+        { id: 'm1', image: 'assets/img/cert-sq.jpg', title: 'Applied Coaching', tag: 'Personal Training', body: 'Program design that adapts to the client in front of you, not a generic template.' },
+        { id: 'm2', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&h=600&fit=crop&q=80&auto=format&fit=crop', title: 'Evidence-Based Nutrition', tag: 'Weight Loss Coaching', body: 'Coaching conversations and meal strategy grounded in evidence, without fad-diet language.' },
+        { id: 'm3', image: 'assets/img/stage-sq.jpg', title: 'Contest Prep', tag: 'Physique Coaching', body: 'Structured, deadline-driven coaching for competitors, from off-season through peak week.' }
       ]
     },
     cta: { show: true, heading: 'Learn From Practitioners', ctaLabel: 'Browse Courses', ctaLink: 'courses.html' }
@@ -625,7 +631,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-founder.jpg',
       eyebrow: 'Fitness · Nutrition · Coaching insights',
       titlePre: 'The NFTA',
       titleAccent: 'Blog',
@@ -646,12 +652,12 @@ export const DEFAULT_CONTENT = {
     posts: {
       show: true,
       items: [
-        { id: 'post1', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80&auto=format&fit=crop', tag: 'Personal Training', category: 'personal-training', title: 'Assess Before You Program: Reading a New Client', excerpt: "The first session isn't about reps — it's about what the person in front of you can actually do. A practical movement-assessment checklist you can run in ten minutes.", readTime: '6 min read', link: '#' },
-        { id: 'post2', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop', tag: 'Personal Training', category: 'personal-training', title: 'Periodization for Real Clients, Not Textbooks', excerpt: 'How to build a training plan that progresses logically around injuries, missed sessions, and conflicting goals — instead of guessing week to week.', readTime: '7 min read', link: '#' },
-        { id: 'post3', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80&auto=format&fit=crop', tag: 'Weight Loss Nutrition', category: 'weight-loss', title: 'Why Most Diets Fail by Week Two', excerpt: 'The science is rarely the problem — adherence is. What actually derails fat-loss plans, and how to coach a client past the drop-off point.', readTime: '5 min read', link: '#' },
-        { id: 'post4', image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&q=80&auto=format&fit=crop', tag: 'Weight Loss Nutrition', category: 'weight-loss', title: 'Coaching the Plateau: What to Adjust When Fat Loss Stalls', excerpt: 'Before you default to "eat less, move more," here\'s a smarter order of operations for reading and breaking a genuine weight-loss plateau.', readTime: '6 min read', link: '#' },
-        { id: 'post5', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700&q=80&auto=format&fit=crop', tag: 'Contest Prep & Transformation', category: 'contest-prep', title: "Peak Week, Demystified: A Coach's Framework", excerpt: "The highest-stakes stretch of a physique athlete's prep, broken into a calm, repeatable framework — with the mistakes that undo months of work.", readTime: '8 min read', link: '#' },
-        { id: 'post6', image: 'https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=700&q=80&auto=format&fit=crop', tag: 'Career & Certification', category: 'career', title: 'Turning a Passion for Fitness Into a Coaching Career in India', excerpt: 'What separates certified enthusiasts from working coaches — the skills, the credibility, and the first real clients — mapped for the Indian market.', readTime: '7 min read', link: '#' }
+        { id: 'post1', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80&auto=format&fit=crop', tag: 'Personal Training', category: 'personal-training', title: 'Assess Before You Program: Reading a New Client', excerpt: "The first session isn't about reps — it's about what the person in front of you can actually do. A practical movement-assessment checklist you can run in ten minutes.", readTime: '6 min read', link: '' },
+        { id: 'post2', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop', tag: 'Personal Training', category: 'personal-training', title: 'Periodization for Real Clients, Not Textbooks', excerpt: 'How to build a training plan that progresses logically around injuries, missed sessions, and conflicting goals — instead of guessing week to week.', readTime: '7 min read', link: '' },
+        { id: 'post3', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80&auto=format&fit=crop', tag: 'Weight Loss Nutrition', category: 'weight-loss', title: 'Why Most Diets Fail by Week Two', excerpt: 'The science is rarely the problem — adherence is. What actually derails fat-loss plans, and how to coach a client past the drop-off point.', readTime: '5 min read', link: '' },
+        { id: 'post4', image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&q=80&auto=format&fit=crop', tag: 'Weight Loss Nutrition', category: 'weight-loss', title: 'Coaching the Plateau: What to Adjust When Fat Loss Stalls', excerpt: 'Before you default to "eat less, move more," here\'s a smarter order of operations for reading and breaking a genuine weight-loss plateau.', readTime: '6 min read', link: '' },
+        { id: 'post5', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700&q=80&auto=format&fit=crop', tag: 'Contest Prep & Transformation', category: 'contest-prep', title: "Peak Week, Demystified: A Coach's Framework", excerpt: "The highest-stakes stretch of a physique athlete's prep, broken into a calm, repeatable framework — with the mistakes that undo months of work.", readTime: '8 min read', link: '' },
+        { id: 'post6', image: 'https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=700&q=80&auto=format&fit=crop', tag: 'Career & Certification', category: 'career', title: 'Turning a Passion for Fitness Into a Coaching Career in India', excerpt: 'What separates certified enthusiasts from working coaches — the skills, the credibility, and the first real clients — mapped for the Indian market.', readTime: '7 min read', link: '' }
       ]
     },
     note: 'More articles publishing soon. Want a topic covered? Tell us →',
@@ -668,7 +674,7 @@ export const DEFAULT_CONTENT = {
     },
     hero: {
       show: true,
-      bgImage: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1600&q=80&auto=format&fit=crop',
+      bgImage: 'assets/img/band-team-2.jpg',
       eyebrow: "We're happy to help",
       titlePre: 'Get In',
       titleAccent: 'Touch',

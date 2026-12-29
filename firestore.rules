@@ -11,6 +11,7 @@ rules_version = '2';
 //                    an open, unvalidated create rule is an invitation to
 //                    write junk into the database. Reading/updating/
 //                    deleting a submitted enquiry requires being signed in.
+// certificates/{n} — issued certificates, looked up one at a time by number.
 // everything else  — denied by default (fail closed).
 
 service cloud.firestore {
@@ -44,6 +45,34 @@ service cloud.firestore {
                     && request.resource.data.message.size() < 5001;
 
       allow read, update, delete: if request.auth != null;
+    }
+
+    // certificates/{number} — one doc per issued certificate, id = the
+    //                    certificate number. `get` is public so an employer
+    //                    holding a number can verify it; `list` is NOT, so
+    //                    nobody can enumerate or download the student roll.
+    //                    Writing is admin only, and the shape is validated so
+    //                    a stray field can never leak through the public read.
+    match /certificates/{number} {
+      allow get: if true;
+      allow list: if request.auth != null;
+
+      allow create, update: if request.auth != null
+                    && request.resource.data.keys().hasOnly(
+                        ['name', 'course', 'issued', 'expires', 'status']
+                      )
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() < 201
+                    && request.resource.data.course is string
+                    && request.resource.data.course.size() < 201
+                    && request.resource.data.issued is string
+                    && request.resource.data.issued.size() < 11
+                    && request.resource.data.expires is string
+                    && request.resource.data.expires.size() < 11
+                    && request.resource.data.status in ['valid', 'revoked'];
+
+      allow delete: if request.auth != null;
     }
 
     // Fail-closed catch-all: anything not explicitly matched above is denied.

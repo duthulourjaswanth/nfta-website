@@ -83,6 +83,36 @@ for you, you just need to paste it in.
    over it.
 4. Click **Publish**.
 
+> **If you already set the rules before certificate verification was added,**
+> repeat this step. The rules now include a `certificates` block, and
+> `verify.html` will report "Check unavailable" until it is published.
+
+---
+
+## Part 1b — Certificate verification
+
+Nothing extra to switch on. Once Part 1 is done, the **Certificates** section
+appears in the admin sidebar.
+
+- **Issuing** — fill in the number, student name, course and the two dates,
+  then Save. The number is the key, so saving the same number again updates
+  that certificate rather than creating a second one.
+- **Check code** — after typing the number, press **Add check code**. It adds
+  five random characters, e.g. `CPT0706248A01-XDJGN`. Without it the numbers
+  run in sequence, so someone could count up from one certificate to find
+  others and read the students' names. Print the number exactly as the field
+  shows it, dash included. Certificates issued before this was added keep
+  their original numbers and still verify.
+- **Bulk import** — a CSV with `number, name, course, issued, expires`, one
+  per line, dates as `YYYY-MM-DD`. A header row is skipped automatically.
+- **Revoke vs Delete** — prefer **Revoke**. It keeps the record and tells
+  anyone checking that the certificate was withdrawn. Delete removes it
+  entirely, and the check then reports "No match found", which looks the same
+  as a certificate that never existed.
+- **Checking** — anyone can look up a number at `verify.html`, or scan a QR
+  code pointing at `https://nfta.co.in/verify.html?id=THENUMBER`. They can
+  only check one number at a time; the list of students is never public.
+
 ---
 
 ## Part 2 — Cloudinary (stores your photos)

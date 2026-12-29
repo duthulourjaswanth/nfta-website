@@ -44,9 +44,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=8" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=23" />
 </head>
 <body>
 
@@ -58,7 +58,7 @@
     <div class="preloader__bar"><i></i></div>
   </div>
 
-  <a class="skip" href="#top">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
   <!-- ============ NAV ============ -->
   <header class="nav nav--light" id="nav">
@@ -80,6 +80,8 @@
     </button>
   </header>
 
+  <main id="main">
+
   <!-- ============ HERO ============ -->
   <section class="hero2" id="top" data-cms-show="home.hero.show">
     <div class="hero2__inner">
@@ -99,7 +101,7 @@
       <div class="hero2__visual">
         <div class="hero2__accent" aria-hidden="true"></div>
         <figure class="hero2__img">
-          <img data-cms="src:home.hero.image" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80&auto=format&fit=crop" alt="NFTA coach guiding a client through a lift" />
+          <img data-cms="src:home.hero.image" src="assets/img/hero-founder.jpg" alt="Saravanan &quot;Sharu&quot; Hariram, NFTA founder and International Master Trainer" />
         </figure>
         <div class="hero2__badge">
           <b data-cms="text:home.hero.badgeTitle">Founder-led</b>
@@ -123,13 +125,13 @@
   <section class="forged" id="about" data-cms-show="home.science.show">
     <div class="forged__gallery">
       <figure class="forged__img forged__img--a" data-parallax="-40">
-        <img data-cms="src:home.science.images.0.src|alt:home.science.images.0.alt" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop" alt="Athlete training with weights" />
+        <img data-cms="src:home.science.images.0.src|alt:home.science.images.0.alt" src="assets/img/team-sci.jpg" alt="Athlete training with weights" />
       </figure>
       <figure class="forged__img forged__img--b" data-parallax="30">
-        <img data-cms="src:home.science.images.1.src|alt:home.science.images.1.alt" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&q=80&auto=format&fit=crop" alt="Strength coaching session" />
+        <img data-cms="src:home.science.images.1.src|alt:home.science.images.1.alt" src="assets/img/cert-sci.jpg" alt="Strength coaching session" />
       </figure>
       <figure class="forged__img forged__img--c" data-parallax="-25">
-        <img data-cms="src:home.science.images.2.src|alt:home.science.images.2.alt" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop" alt="Trainer demonstrating a lift" />
+        <img data-cms="src:home.science.images.2.src|alt:home.science.images.2.alt" src="assets/img/stage-sci.jpg" alt="Trainer demonstrating a lift" />
       </figure>
     </div>
 
@@ -164,7 +166,7 @@
     <div class="prog-grid" data-cms-list="home.programs.cards">
       <article class="prog" data-card data-cms-item data-cms="class:tag:prog--soon">
         <div class="prog__img">
-          <img data-cms="src:image" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&q=80&auto=format&fit=crop" alt="" />
+          <img data-cms="src:image" src="assets/img/team-prog.jpg" alt="" />
         </div>
         <div class="prog__body">
           <span class="prog__tag" data-cms="text:tag" data-cms-show="tag"></span>
@@ -175,6 +177,14 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <!-- ============ TAGLINE REVEAL ============ -->
+  <section class="tagline" data-cms-show="home.tagline.show" aria-label="What NFTA stands for">
+    <p class="tagline__text">
+      <span class="tagline__line" data-cms="text:home.tagline.line1">Certification is the easy part.</span>
+      <span class="tagline__line" data-cms="text:home.tagline.line2">We train you to coach the person standing in front of you.</span>
+    </p>
   </section>
 
   <!-- ============ FOUNDER ============ -->
@@ -312,6 +322,8 @@
   </section>
 
   <!-- ============ FOOTER ============ -->
+  </main>
+
   <footer class="footer">
     <div class="footer__cols">
       <div class="footer__brand">
@@ -322,19 +334,19 @@
         <p data-cms="text:site.footer.tagline">Train to coach. Built on science, not shortcuts.</p>
       </div>
       <nav class="footer__nav" aria-label="Explore">
-        <h4>Explore</h4>
+        <h3>Explore</h3>
         <a href="about.html">About</a>
         <a href="courses.html">Courses</a>
         <a href="trainers.html">Trainers</a><a href="blog.html">Blog</a>
-        <a href="contact.html">Contact</a>
+        <a href="verify.html">Verify a Certificate</a><a href="contact.html">Contact</a>
       </nav>
-      <nav class="footer__nav" aria-label="Blog"><h4>Blog</h4><a href="blog.html">All Articles</a><a href="blog.html">Personal Training</a><a href="blog.html">Weight Loss</a><a href="blog.html">Contest Prep</a></nav><nav class="footer__nav" aria-label="Social">
-        <h4>Follow</h4>
+      <nav class="footer__nav" aria-label="Blog"><h3>Blog</h3><a href="blog.html">All Articles</a><a href="blog.html">Personal Training</a><a href="blog.html">Weight Loss</a><a href="blog.html">Contest Prep</a></nav><nav class="footer__nav" aria-label="Social">
+        <h3>Follow</h3>
         <a data-cms="href:site.contact.facebook" href="https://www.facebook.com/NFTA.Academy" target="_blank" rel="noopener">Facebook</a>
         <a data-cms="href:site.contact.instagram" href="https://instagram.com/nfta.academy" target="_blank" rel="noopener">Instagram</a>
       </nav>
       <div class="footer__nav">
-        <h4>Reach us</h4>
+        <h3>Reach us</h3>
         <a data-cms="text:site.contact.email|mailto:site.contact.email" href="mailto:nftaacademy@gmail.com">nftaacademy@gmail.com</a>
         <a data-cms="text:site.contact.phoneDisplay|tel:site.contact.phoneHref" href="tel:09008343579">090083 43579</a>
       </div>
@@ -344,6 +356,7 @@
 
     <div class="footer__base">
       <p data-cms="text:site.footer.copyright">© 2026 NFTA — Nutrition and Fitness Trainers Alliance.</p>
+      <nav class="footer__legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
       <p data-cms="text:site.footer.tagline2">Built on science. Made to coach.</p>
     </div>
   </footer>
@@ -352,6 +365,6 @@
   <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/main.js?v=21"></script>
 </body>
 </html>

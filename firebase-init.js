@@ -180,6 +180,155 @@ export async function deleteEnquiryRecord(id) {
 }
 
 // ===========================================================
+// CERTIFICATES (certificates/{number}) — public GET, admin LIST/write
+// ===========================================================
+//
+// The certificate number IS the document id. That is deliberate: the rules
+// allow `get` (fetch one document you already know the id of) but not `list`
+// (enumerate the collection). So an employer holding a number can check it,
+// while nobody can download the roll of students.
+
+export const CERT_STATUS = ['valid', 'revoked'];
+
+/** Numbers are matched case-insensitively and ignoring spaces and dashes. */
+export function normaliseCertNumber(input) {
+  return String(input || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/**
+ * Check code appended to new certificate numbers.
+ *
+ * NFTA's own numbers (CPT0706248A01) run in sequence, so without this someone
+ * could walk the series and harvest student names a few guesses at a time.
+ * Five characters from a 24-letter alphabet is about 8 million combinations,
+ * which makes that pointless — there is no server-side rate limiting to lean
+ * on, so the entropy is the defence.
+ *
+ * The alphabet leaves out every pair that gets misread off a printed
+ * certificate: O/0, I/1/L, S/5, B/8, Z/2.
+ */
+const CHECK_ALPHABET = 'ACDEFGHJKMNPQRTUVWXY3469';
+
+export function makeCertCheckCode(length = 5) {
+  const n = CHECK_ALPHABET.length;
+  const bytes = new Uint8Array(length);
+  (globalThis.crypto || {}).getRandomValues?.(bytes);
+  // No crypto (ancient browser): fall back rather than return a fixed string.
+  if (!bytes.some(Boolean)) for (let i = 0; i < length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  let out = '';
+  // 256 % 24 != 0, so reject the tail that would bias the low letters.
+  for (let i = 0; i < length; i++) {
+    let b = bytes[i];
+    while (b >= 256 - (256 % n)) b = Math.floor(Math.random() * 256);
+    out += CHECK_ALPHABET[b % n];
+  }
+  return out;
+}
+
+/** True if a number already ends in something shaped like a check code. */
+export function hasCertCheckCode(number, length = 5) {
+  const id = normaliseCertNumber(number);
+  if (id.length < length + 1) return false;
+  const tail = id.slice(-length);
+  return [...tail].every((c) => CHECK_ALPHABET.includes(c));
+}
+
+/**
+ * Display form of a stored number. Document ids can't keep the dash (it is
+ * stripped on normalisation), so re-insert it before the check code —
+ * otherwise the admin list and the printed certificate disagree.
+ */
+export function formatCertNumber(number, length = 5) {
+  const id = normaliseCertNumber(number);
+  return hasCertCheckCode(id, length) ? id.slice(0, -length) + '-' + id.slice(-length) : id;
+}
+
+/** Append a check code to a base number, printed with a dash for legibility. */
+export function addCertCheckCode(base, length = 5) {
+  const id = normaliseCertNumber(base);
+  if (!id) return '';
+  return id + '-' + makeCertCheckCode(length);
+}
+
+/**
+ * Public lookup. Returns a small, fixed shape — never the raw document —
+ * so adding an internal field to a certificate can't accidentally publish it.
+ *   { state: 'valid'|'expired'|'revoked'|'notfound'|'unavailable', record? }
+ */
+export async function verifyCertificate(number) {
+  const id = normaliseCertNumber(number);
+  if (!id) return { state: 'notfound' };
+
+  let snap;
+  try {
+    const ctx = await getDb();
+    if (!ctx) return { state: 'unavailable' };
+    const { doc, getDoc } = ctx.mod;
+    snap = await getDoc(doc(ctx.db, 'certificates', id));
+  } catch (err) {
+    console.warn('[NFTA] certificate lookup failed:', err);
+    return { state: 'unavailable' };
+  }
+
+  if (!snap.exists()) return { state: 'notfound' };
+  const d = snap.data() || {};
+
+  const record = {
+    number: id,
+    name: d.name || '',
+    course: d.course || '',
+    issued: d.issued || '',
+    expires: d.expires || ''
+  };
+
+  if (d.status === 'revoked') return { state: 'revoked', record };
+  // Dates are plain YYYY-MM-DD strings, so a string compare is a date compare.
+  if (record.expires && record.expires < new Date().toISOString().slice(0, 10)) {
+    return { state: 'expired', record };
+  }
+  return { state: 'valid', record };
+}
+
+/** Admin only (enforced by firestore.rules). Upsert by certificate number. */
+export async function saveCertificate({ number, name, course, issued, expires, status }) {
+  const ctx = await getDb();
+  if (!ctx) throw new Error('Firebase is not configured.');
+  const id = normaliseCertNumber(number);
+  if (!id) throw new Error('A certificate number is required.');
+  const { doc, setDoc } = ctx.mod;
+  await setDoc(doc(ctx.db, 'certificates', id), {
+    name: clip(name, 200),
+    course: clip(course, 200),
+    issued: clip(issued, 10),
+    expires: clip(expires, 10),
+    status: status === 'revoked' ? 'revoked' : 'valid'
+  });
+  return id;
+}
+
+/** Admin only — this is the `list` the rules keep away from the public. */
+export async function listCertificates() {
+  const ctx = await getDb();
+  if (!ctx) return [];
+  const { collection, getDocs } = ctx.mod;
+  try {
+    const snap = await getDocs(collection(ctx.db, 'certificates'));
+    return snap.docs.map((d) => ({ number: d.id, ...d.data() }))
+      .sort((a, b) => String(b.issued || '').localeCompare(String(a.issued || '')));
+  } catch (err) {
+    console.warn('[NFTA] listCertificates failed:', err);
+    return [];
+  }
+}
+
+export async function deleteCertificate(number) {
+  const ctx = await getDb();
+  if (!ctx) throw new Error('Firebase is not configured.');
+  const { doc, deleteDoc } = ctx.mod;
+  await deleteDoc(doc(ctx.db, 'certificates', normaliseCertNumber(number)));
+}
+
+// ===========================================================
 // MEDIA LIBRARY (media/{id}) — admin only
 // ===========================================================
 

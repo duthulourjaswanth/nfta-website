@@ -194,3 +194,20 @@ hr { border: none; border-top: 1px solid var(--line); margin: 1.4em 0; }
   .list__item { flex-direction: column; }
   .list__controls { flex-direction: row; }
 }
+
+/* ---------- Certificates pane ---------- */
+.field input[type="date"],
+.field input[type="search"],
+.field select {
+  width: 100%; padding: .6rem .7rem; font: inherit; color: var(--text);
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+}
+.field select:focus, .field input[type="date"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cert-form__actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .4rem; }
+.btn-sm--go { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-sm--go:hover { filter: brightness(.94); }
+.cert-search { flex: 1 1 14rem; min-width: 0; padding: .45rem .7rem; font: inherit;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.cert-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cert-form__codrow { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: .45rem; }
+.cert-form__codrow .pane__hint { flex: 1 1 18rem; font-size: .8rem; margin: 0; }

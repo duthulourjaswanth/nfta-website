@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=8" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=23" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,9 +36,11 @@
     <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
+  <main id="main">
+
   <!-- PAGE HERO -->
-  <section class="page-hero" id="main" data-cms-show="about.hero.show">
-    <div class="page-hero__bg"><img data-cms="src:about.hero.bgImage" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80&auto=format&fit=crop" alt="" /></div>
+  <section class="page-hero" data-cms-show="about.hero.show">
+    <div class="page-hero__bg"><img data-cms="src:about.hero.bgImage" src="assets/img/band-stage.jpg" alt="" /></div>
     <div class="page-hero__inner">
       <p class="page-hero__crumb"><a href="index.html">Home</a> / About</p>
       <p class="eyebrow page-hero__eyebrow" data-cms="text:about.hero.eyebrow">Nutrition &amp; Fitness Trainers Alliance</p>
@@ -51,7 +53,7 @@
   <section class="wrap" data-cms-show="about.story.show">
     <div class="story">
       <figure class="story__media" data-tilt data-reveal>
-        <img data-cms="src:about.story.image" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&q=80&auto=format&fit=crop" alt="Saravanan Sharu Hariram, Founder of NFTA" />
+        <img data-cms="src:about.story.image" src="assets/img/team-story.jpg" alt="An NFTA training batch with founder Sharu after a field session" />
       </figure>
       <div class="story__copy">
         <h2 class="h-block" data-reveal><span data-cms="text:about.story.headingPre">Our</span> <span class="accent" data-cms="text:about.story.headingAccent">Story</span></h2>
@@ -74,7 +76,7 @@
   <section class="founder-feat" data-cms-show="about.founderFeature.show">
     <div class="founder-feat__grid">
       <figure class="founder-feat__photo" data-reveal>
-        <img data-cms="src:about.founderFeature.photo" src="assets/img/founder-sharu.jpg" alt="Saravanan &quot;Sharu&quot; Hariram — Founder and Chief Training Officer of NFTA"
+        <img data-cms="src:about.founderFeature.photo" src="assets/img/founder-tall.jpg" alt="Saravanan &quot;Sharu&quot; Hariram — Founder and Chief Training Officer of NFTA"
              style="aspect-ratio:5/7;object-fit:cover;background:#000"
              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22700%22%3E%3Crect width=%22500%22 height=%22700%22 fill=%22%23000%22/%3E%3Ctext x=%2250%25%22 y=%2246%25%22 fill=%22%23e01e1e%22 font-family=%22Arial%22 font-size=%2244%22 font-weight=%22bold%22 text-anchor=%22middle%22%3ESHARU%3C/text%3E%3Ctext x=%2250%25%22 y=%2253%25%22 fill=%22%23888%22 font-family=%22Arial%22 font-size=%2216%22 text-anchor=%22middle%22%3Esave founder-sharu.jpg here%3C/text%3E%3C/svg%3E'" />
         <span class="founder-feat__badge" data-cms="text:about.founderFeature.badge">International Master Trainer</span>
@@ -124,7 +126,7 @@
     <h2 class="h-block" data-reveal><span data-cms="text:about.values.headingPre">Our</span> <span class="accent" data-cms="text:about.values.headingAccent">Values</span></h2>
     <div class="values" data-cms-list="about.values.items">
       <article class="value" data-card data-cms-item>
-        <i data-cms="num:__index">01</i><h4 data-cms="text:title">Integrity in education</h4>
+        <i data-cms="num:__index">01</i><h3 data-cms="text:title">Integrity in education</h3>
         <p data-cms="text:body">No overstated claims, no shortcuts in the curriculum. What we teach is what holds up in the field.</p>
       </article>
     </div>
@@ -140,23 +142,26 @@
   </section>
 
   <!-- FOOTER -->
+  </main>
+
   <footer class="footer">
     <div class="footer__cols">
       <div class="footer__brand">
         <div class="nav__brand"><svg class="nav__mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 9h2v6H2zM20 9h2v6h-2zM5 7h2v10H5zM17 7h2v10h-2zM8 11h8v2H8z" fill="currentColor"/></svg><span class="nav__name" data-cms="text:site.brand.name">NFTA</span></div>
         <p data-cms="text:site.footer.tagline">Train to coach. Built on science, not shortcuts.</p>
       </div>
-      <nav class="footer__nav" aria-label="Explore"><h4>Explore</h4><a href="about.html">About</a><a href="courses.html">Courses</a><a href="trainers.html">Trainers</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
-      <nav class="footer__nav" aria-label="Blog"><h4>Blog</h4><a href="blog.html">All Articles</a><a href="blog.html">Personal Training</a><a href="blog.html">Weight Loss</a><a href="blog.html">Contest Prep</a></nav><nav class="footer__nav" aria-label="Social"><h4>Follow</h4><a data-cms="href:site.contact.facebook" href="https://www.facebook.com/NFTA.Academy" target="_blank" rel="noopener">Facebook</a><a data-cms="href:site.contact.instagram" href="https://instagram.com/nfta.academy" target="_blank" rel="noopener">Instagram</a></nav>
-      <div class="footer__nav"><h4>Reach us</h4><a data-cms="text:site.contact.email|mailto:site.contact.email" href="mailto:nftaacademy@gmail.com">nftaacademy@gmail.com</a><a data-cms="text:site.contact.phoneDisplay|tel:site.contact.phoneHref" href="tel:09008343579">090083 43579</a></div>
+      <nav class="footer__nav" aria-label="Explore"><h3>Explore</h3><a href="about.html">About</a><a href="courses.html">Courses</a><a href="trainers.html">Trainers</a><a href="blog.html">Blog</a><a href="verify.html">Verify a Certificate</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer__nav" aria-label="Blog"><h3>Blog</h3><a href="blog.html">All Articles</a><a href="blog.html">Personal Training</a><a href="blog.html">Weight Loss</a><a href="blog.html">Contest Prep</a></nav><nav class="footer__nav" aria-label="Social"><h3>Follow</h3><a data-cms="href:site.contact.facebook" href="https://www.facebook.com/NFTA.Academy" target="_blank" rel="noopener">Facebook</a><a data-cms="href:site.contact.instagram" href="https://instagram.com/nfta.academy" target="_blank" rel="noopener">Instagram</a></nav>
+      <div class="footer__nav"><h3>Reach us</h3><a data-cms="text:site.contact.email|mailto:site.contact.email" href="mailto:nftaacademy@gmail.com">nftaacademy@gmail.com</a><a data-cms="text:site.contact.phoneDisplay|tel:site.contact.phoneHref" href="tel:09008343579">090083 43579</a></div>
     </div>
     <div class="footer__wordmark" aria-hidden="true" data-cms="text:site.brand.name">NFTA</div>
-    <div class="footer__base"><p data-cms="text:site.footer.copyright">© 2026 NFTA — Nutrition and Fitness Trainers Alliance.</p><p data-cms="text:site.footer.tagline2">Built on science. Made to coach.</p></div>
+    <div class="footer__base"><p data-cms="text:site.footer.copyright">© 2026 NFTA — Nutrition and Fitness Trainers Alliance.</p><nav class="footer__legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+      <p data-cms="text:site.footer.tagline2">Built on science. Made to coach.</p></div>
   </footer>
 
   <script type="module" src="assets/js/site-render.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/main.js?v=21"></script>
 </body>
 </html>
