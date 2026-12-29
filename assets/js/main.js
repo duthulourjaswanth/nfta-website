@@ -23,26 +23,74 @@ function cards(){
   });
 }
 
+/* One reveal pass. Queries the DOM fresh every time rather than working
+   from a snapshot: site-render.js wipes and rebuilds every [data-cms-list]
+   container AFTER this script runs (it is a deferred module), and again
+   whenever Firebase content arrives, so the card nodes present at boot are
+   not the ones on screen. A snapshot leaves those rebuilt cards at
+   opacity 0 forever. */
+const REVEAL_SEL = '[data-reveal]:not(.is-in),[data-card]:not(.is-in)';
+
+/* Reveal everything still hidden — the no-motion and no-IntersectionObserver
+   fallback, and the last-resort failsafe. */
+function revealCheck(){
+  document.querySelectorAll(REVEAL_SEL).forEach(el=> el.classList.add('is-in'));
+}
+
 function revealAll(){
-  let items = [...document.querySelectorAll('[data-reveal],[data-card]')];
-  if(!items.length) return;
-  if(reduce){ items.forEach(el=> el.classList.add('is-in')); return; }
-  let last = 0;
-  const check = ()=>{
-    const line = window.innerHeight * 0.9;
-    items = items.filter(el=>{
-      if(el.getBoundingClientRect().top < line){ el.classList.add('is-in'); return false; }
-      return true;
-    });
-    if(!items.length){
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    }
-  };
-  const onScroll = ()=>{ const n = Date.now(); if(n - last > 70){ last = n; check(); } };
-  window.addEventListener('scroll', onScroll, { passive:true });
-  window.addEventListener('resize', onScroll, { passive:true });
-  check(); // reveal whatever is already in view at load
+  if(revealAll.bound){ revealAll.scan(); return; }
+  revealAll.bound = true;
+
+  if(reduce || !('IntersectionObserver' in window)){
+    revealAll.scan = revealCheck;
+  } else {
+    // Reveal once, then stop watching: no replay on scroll back up.
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((en)=>{
+        if(!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+
+    revealAll.scan = ()=>{
+      document.querySelectorAll(REVEAL_SEL).forEach((el)=>{
+        if(el.__revealWatched) return;
+        el.__revealWatched = true;
+        io.observe(el);
+      });
+    };
+
+    /* Safety net, always on. Some embedded webviews accept observe() and send
+       the first callback, then never report an element scrolling in, which
+       would leave everything below the fold permanently invisible. Trying to
+       auto-detect that is unreliable, so a cheap geometry sweep runs alongside:
+       throttled to 70ms over ~40 elements, it is a no-op wherever IO is doing
+       its job, and it guarantees the page is never blank where IO is not. */
+    let last = 0;
+    const sweep = ()=>{
+      const line = window.innerHeight * 0.9;
+      document.querySelectorAll(REVEAL_SEL).forEach((el)=>{
+        if(el.getBoundingClientRect().top < line) el.classList.add('is-in');
+      });
+    };
+    const onScroll = ()=>{ const n = Date.now(); if(n - last > 70){ last = n; sweep(); } };
+    window.addEventListener('scroll', onScroll, { passive:true });
+    window.addEventListener('resize', onScroll, { passive:true });
+    document.addEventListener('load', onScroll, true);   // images reflow the page
+    revealAll.sweep = sweep;
+  }
+
+  /* site-render.js wipes and rebuilds every [data-cms-list] after this script
+     runs, and again when Firebase content arrives, so the nodes observed at
+     boot are not the ones on screen. Re-scan (and restagger) after any render. */
+  let queued = 0;
+  new MutationObserver(()=>{
+    clearTimeout(queued);
+    queued = setTimeout(()=>{ cards(); revealAll.scan(); }, 50);
+  }).observe(document.body, { childList:true, subtree:true });
+
+  revealAll.scan();
 }
 
 /* ---------- Intro: preloader + hero on home, light on inner pages ---------- */
@@ -136,16 +184,15 @@ function counters(){
       onUpdate(){ el.textContent = pre + Math.round(o.v) + suf; }, onComplete:finish });
     setTimeout(finish, 2200);   // guarantee final value even if the ticker is starved
   };
-  let items = els.slice(), last = 0;
-  const check = ()=>{
-    const line = window.innerHeight * 0.9;
-    items = items.filter(el=>{ if(el.getBoundingClientRect().top < line){ run(el); return false; } return true; });
-    if(!items.length){ window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
-  };
-  const onScroll = ()=>{ const n = Date.now(); if(n - last > 70){ last = n; check(); } };
-  window.addEventListener('scroll', onScroll, { passive:true });
-  window.addEventListener('resize', onScroll, { passive:true });
-  check();
+  if(reduce || !('IntersectionObserver' in window)){ els.forEach(run); return; }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((en)=>{
+      if(!en.isIntersecting) return;
+      run(en.target);
+      io.unobserve(en.target);      // count once, never replay
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+  els.forEach(el=> io.observe(el));
 }
 
 /* ---------- Pointer tilt ---------- */
@@ -197,29 +244,34 @@ function form(){
 }
 
 /* ---------- FAQ accordion (GSAP height, no layout-thrash CSS) ---------- */
+/* Delegated from the document: the FAQ items live inside a [data-cms-list]
+   that site-render.js wipes and rebuilds after this script runs (and again
+   when Firebase content lands), so handlers bound to the buttons themselves
+   are thrown away and the accordion stops opening. */
 function faq(){
-  document.querySelectorAll('.faq__item').forEach((item)=>{
-    const btn = item.querySelector('.faq__q');
-    const panel = item.querySelector('.faq__a');
-    if(!btn || !panel) return;
-    btn.addEventListener('click', ()=>{
-      const open = !item.classList.contains('is-open');
-      item.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', open);
-      if(reduce){ panel.style.height = open ? 'auto' : '0px'; return; }
-      gsap.killTweensOf(panel);
-      if(open){
-        gsap.set(panel, { height:'auto' });
-        const h = panel.offsetHeight;            // measured px
-        gsap.fromTo(panel, { height:0 }, {
-          height:h, duration:.42, ease:'power2.out',
-          onComplete(){ panel.style.height = 'auto'; }   // reflow-safe when open
-        });
-      } else {
-        const h = panel.offsetHeight;            // lock current px before collapsing
-        gsap.fromTo(panel, { height:h }, { height:0, duration:.32, ease:'power2.in' });
-      }
-    });
+  document.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.faq__q');
+    if(!btn) return;
+    const item = btn.closest('.faq__item');
+    const panel = item && item.querySelector('.faq__a');
+    if(!item || !panel) return;
+
+    const open = !item.classList.contains('is-open');
+    item.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open);
+    if(reduce){ panel.style.height = open ? 'auto' : '0px'; return; }
+    gsap.killTweensOf(panel);
+    if(open){
+      gsap.set(panel, { height:'auto' });
+      const h = panel.offsetHeight;            // measured px
+      gsap.fromTo(panel, { height:0 }, {
+        height:h, duration:.42, ease:'power2.out',
+        onComplete(){ panel.style.height = 'auto'; }   // reflow-safe when open
+      });
+    } else {
+      const h = panel.offsetHeight;            // lock current px before collapsing
+      gsap.fromTo(panel, { height:h }, { height:0, duration:.32, ease:'power2.in' });
+    }
   });
 }
 
@@ -284,20 +336,129 @@ function revealFailsafe(){
   }, 2000);
 }
 
+/* ---------- FAQPage structured data (A7 / AEO) ----------
+   Built from the rendered accordion rather than hand-copied into each page,
+   so it can never drift from the answers the CMS is actually showing. */
+function faqSchema(){
+  const items = [...document.querySelectorAll('.faq__item')];
+  if(items.length < 2) return;
+
+  const build = ()=>{
+    const qa = items.map((it)=>{
+      const q = it.querySelector('.faq__q');
+      const a = it.querySelector('.faq__a');
+      if(!q || !a) return null;
+      const question = q.textContent.trim();
+      const answer = a.textContent.trim().replace(/\s+/g, ' ');
+      if(!question || !answer) return null;
+      return { '@type':'Question', name:question,
+               acceptedAnswer:{ '@type':'Answer', text:answer } };
+    }).filter(Boolean);
+    if(qa.length < 2) return;
+
+    let tag = document.getElementById('faq-schema');
+    if(!tag){
+      tag = document.createElement('script');
+      tag.type = 'application/ld+json';
+      tag.id = 'faq-schema';
+      document.head.appendChild(tag);
+    }
+    tag.textContent = JSON.stringify({
+      '@context':'https://schema.org', '@type':'FAQPage', mainEntity:qa
+    });
+  };
+
+  build();
+  // Re-emit once the CMS has swapped the copy in.
+  let queued = 0;
+  new MutationObserver(()=>{ clearTimeout(queued); queued = setTimeout(build, 80); })
+    .observe(document.body, { childList:true, subtree:true, characterData:true });
+}
+
+/* ---------- Tagline reveal ----------
+   Splits each line into words and lights them one at a time as they cross
+   the trigger line, in reading order. One IntersectionObserver, no scroll
+   handler. Re-splits after site-render.js rewrites the copy from the CMS. */
+function taglineReveal(){
+  const text = document.querySelector('.tagline__text');
+  if(!text) return;
+
+  const split = ()=>{
+    const lines = [...text.querySelectorAll('.tagline__line')];
+    if(!lines.length) return;
+    /* Guard on the spans actually being there, not on the text: site-render.js
+       rewrites each line's textContent from the CMS, which deletes the spans
+       while leaving the same words behind. */
+    if(lines.every(l=> l.querySelector('.tagline__w'))) return;
+
+    const io = (!reduce && 'IntersectionObserver' in window)
+      ? new IntersectionObserver((entries)=>{
+          entries.forEach((en)=>{
+            if(!en.isIntersecting) return;
+            en.target.classList.add('is-lit');
+            io.unobserve(en.target);
+          });
+        }, { rootMargin: '0px 0px -45% 0px', threshold: 0.01 })
+      : null;
+
+    lines.forEach((line)=>{
+      const words = line.textContent.trim().split(/\s+/);
+      line.dataset.split = words.join(' ');
+      line.textContent = '';
+      words.forEach((w, i)=>{
+        const span = document.createElement('span');
+        span.className = 'tagline__w';
+        // "coach" carries the promise — give it the brand accent once lit.
+        if(/^coach\b/i.test(w)) span.classList.add('tagline__w--key');
+        span.textContent = w;
+        line.appendChild(span);
+        if(i < words.length - 1) line.appendChild(document.createTextNode(' '));
+        if(io) io.observe(span); else span.classList.add('is-lit');
+      });
+    });
+
+    /* Same safety net as revealAll: a throttled position sweep runs alongside
+       the observer, lighting words in reading order wherever IO does not
+       deliver, rather than leaving the statement stuck at 28% opacity. */
+    if(io){
+      let last = 0;
+      const sweep = ()=>{
+        const line = window.innerHeight * 0.62;
+        text.querySelectorAll('.tagline__w:not(.is-lit)').forEach((s)=>{
+          if(s.getBoundingClientRect().top < line) s.classList.add('is-lit');
+        });
+      };
+      const onScroll = ()=>{ const n = Date.now(); if(n - last > 70){ last = n; sweep(); } };
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('resize', onScroll, { passive:true });
+      sweep();
+    }
+  };
+
+  split();
+  // The CMS rewrites .tagline__line text after boot; re-split when it does.
+  let queued = 0;
+  new MutationObserver(()=>{ clearTimeout(queued); queued = setTimeout(split, 60); })
+    .observe(text, { childList:true, subtree:true, characterData:true });
+}
+
+
+/* Delegated for the same reason as faq(): both the category pills and the
+   post cards are [data-cms-list] items that get replaced after boot. */
 /* ---------- Blog category filter ---------- */
 function blogFilter(){
-  const cats = [...document.querySelectorAll('.blog-cat')];
-  const posts = [...document.querySelectorAll('.post')];
-  if(!cats.length || !posts.length) return;
-  cats.forEach((btn)=>{
-    btn.addEventListener('click', ()=>{
-      cats.forEach(b=> b.classList.toggle('is-active', b === btn));
-      const cat = btn.dataset.cat;
-      posts.forEach((p)=>{
-        const show = cat === 'all' || p.dataset.cat === cat;
-        p.style.display = show ? '' : 'none';
-        if(show && !reduce){ gsap.fromTo(p, { opacity:0, y:16 }, { opacity:1, y:0, duration:.45, ease:'power2.out' }); }
-      });
+  document.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.blog-cat');
+    if(!btn) return;
+    const cats = [...document.querySelectorAll('.blog-cat')];
+    const posts = [...document.querySelectorAll('.post')];
+    if(!cats.length || !posts.length) return;
+    cats.forEach(b=> b.classList.toggle('is-active', b === btn));
+    const cat = btn.dataset.cat;
+    posts.forEach((p)=>{
+      const show = cat === 'all' || p.dataset.cat === cat;
+      p.style.display = show ? '' : 'none';
+      if(show && !reduce){ gsap.fromTo(p, { opacity:0, y:16 }, { opacity:1, y:0, duration:.45, ease:'power2.out' }); }
     });
   });
 }
@@ -314,6 +475,8 @@ window.addEventListener('load', ()=>{
   nav();
   form();
   faq();
+  faqSchema();
+  taglineReveal();
   blogFilter();
   customCursor();
   ScrollTrigger.refresh();

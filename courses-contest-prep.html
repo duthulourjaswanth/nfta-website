@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=8" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=23" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,8 +36,10 @@
     <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <section class="page-hero" id="main" data-cms-show="courseCP.hero.show">
-    <div class="page-hero__bg"><img data-cms="src:courseCP.hero.bgImage" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1600&q=80&auto=format&fit=crop" alt="" /></div>
+  <main id="main">
+
+  <section class="page-hero" data-cms-show="courseCP.hero.show">
+    <div class="page-hero__bg"><img data-cms="src:courseCP.hero.bgImage" src="assets/img/band-stage.jpg" alt="" /></div>
     <div class="page-hero__inner">
       <p class="page-hero__crumb"><a href="index.html">Home</a> / <a href="courses.html">Courses</a> / Contest-Prep</p>
       <p class="eyebrow page-hero__eyebrow" data-cms="text:courseCP.hero.eyebrow">Speciality certification · Taught by an International Bodybuilder</p>
@@ -52,7 +54,7 @@
     <h2 class="h-block" data-reveal><span data-cms="text:courseCP.why.headingPre">Why Get Certified</span> <span class="accent" data-cms="text:courseCP.why.headingAccent">Here</span></h2>
     <p class="lead-muted" data-reveal data-cms="text:courseCP.why.lead">This isn't a general fitness add-on — it's a specialized certification for coaches who want to work with physique and bodybuilding athletes at a competitive level.</p>
     <div class="values" style="margin-top:2.2rem" data-cms-list="courseCP.why.cards">
-      <article class="value" data-card data-cms-item><i data-cms="num:__index">01</i><h4 data-cms="text:title">Competition Experience</h4><p data-cms="text:body">Learn under Saravanan "Sharu" Hariram, an International Bodybuilder who has lived the process he's teaching you to coach.</p></article>
+      <article class="value" data-card data-cms-item><i data-cms="num:__index">01</i><h3 data-cms="text:title">Competition Experience</h3><p data-cms="text:body">Learn under Saravanan "Sharu" Hariram, an International Bodybuilder who has lived the process he's teaching you to coach.</p></article>
     </div>
   </section>
 
@@ -104,23 +106,26 @@
     <a href="contact.html" class="btn btn--solid cta__btn" data-cms="text:courseCP.cta.ctaLabel|href:courseCP.cta.ctaLink">Enquire Now</a>
   </section>
 
+  </main>
+
   <footer class="footer">
     <div class="footer__cols">
       <div class="footer__brand">
         <div class="nav__brand"><svg class="nav__mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 9h2v6H2zM20 9h2v6h-2zM5 7h2v10H5zM17 7h2v10h-2zM8 11h8v2H8z" fill="currentColor"/></svg><span class="nav__name" data-cms="text:site.brand.name">NFTA</span></div>
         <p data-cms="text:site.footer.tagline">Train to coach. Built on science, not shortcuts.</p>
       </div>
-      <nav class="footer__nav" aria-label="Explore"><h4>Explore</h4><a href="about.html">About</a><a href="courses.html">Courses</a><a href="trainers.html">Trainers</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
-      <nav class="footer__nav" aria-label="Blog"><h4>Blog</h4><a href="blog.html">All Articles</a><a href="blog.html">Personal Training</a><a href="blog.html">Weight Loss</a><a href="blog.html">Contest Prep</a></nav><nav class="footer__nav" aria-label="Social"><h4>Follow</h4><a data-cms="href:site.contact.facebook" href="https://www.facebook.com/NFTA.Academy" target="_blank" rel="noopener">Facebook</a><a data-cms="href:site.contact.instagram" href="https://instagram.com/nfta.academy" target="_blank" rel="noopener">Instagram</a></nav>
-      <div class="footer__nav"><h4>Reach us</h4><a data-cms="text:site.contact.email|mailto:site.contact.email" href="mailto:nftaacademy@gmail.com">nftaacademy@gmail.com</a><a data-cms="text:site.contact.phoneDisplay|tel:site.contact.phoneHref" href="tel:09008343579">090083 43579</a></div>
+      <nav class="footer__nav" aria-label="Explore"><h3>Explore</h3><a href="about.html">About</a><a href="courses.html">Courses</a><a href="trainers.html">Trainers</a><a href="blog.html">Blog</a><a href="verify.html">Verify a Certificate</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer__nav" aria-label="Blog"><h3>Blog</h3><a href="blog.html">All Articles</a><a href="blog.html">Personal Training</a><a href="blog.html">Weight Loss</a><a href="blog.html">Contest Prep</a></nav><nav class="footer__nav" aria-label="Social"><h3>Follow</h3><a data-cms="href:site.contact.facebook" href="https://www.facebook.com/NFTA.Academy" target="_blank" rel="noopener">Facebook</a><a data-cms="href:site.contact.instagram" href="https://instagram.com/nfta.academy" target="_blank" rel="noopener">Instagram</a></nav>
+      <div class="footer__nav"><h3>Reach us</h3><a data-cms="text:site.contact.email|mailto:site.contact.email" href="mailto:nftaacademy@gmail.com">nftaacademy@gmail.com</a><a data-cms="text:site.contact.phoneDisplay|tel:site.contact.phoneHref" href="tel:09008343579">090083 43579</a></div>
     </div>
     <div class="footer__wordmark" aria-hidden="true" data-cms="text:site.brand.name">NFTA</div>
-    <div class="footer__base"><p data-cms="text:site.footer.copyright">© 2026 NFTA — Nutrition and Fitness Trainers Alliance.</p><p data-cms="text:site.footer.tagline2">Built on science. Made to coach.</p></div>
+    <div class="footer__base"><p data-cms="text:site.footer.copyright">© 2026 NFTA — Nutrition and Fitness Trainers Alliance.</p><nav class="footer__legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+      <p data-cms="text:site.footer.tagline2">Built on science. Made to coach.</p></div>
   </footer>
 
   <script type="module" src="assets/js/site-render.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/main.js?v=21"></script>
 </body>
 </html>

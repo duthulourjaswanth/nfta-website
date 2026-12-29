@@ -1,0 +1,19 @@
+/*
+Theme Name: NFTA
+Theme URI: https://nfta.co.in/
+Author: NFTA
+Description: Custom theme for NFTA — Nutrition and Fitness Trainers Alliance. Ported from the static site; the design lives in assets/css/styles.css, which this theme enqueues.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: nfta
+*/
+
+/*
+ * Intentionally empty. WordPress only needs the header above to recognise
+ * the theme; the real stylesheet is assets/css/styles.css, enqueued from
+ * inc/enqueue.php so it keeps a cache-busting version.
+ */

@@ -27,6 +27,13 @@ import {
   listEnquiries,
   setEnquiryHandled,
   deleteEnquiryRecord,
+  listCertificates,
+  saveCertificate,
+  deleteCertificate,
+  normaliseCertNumber,
+  addCertCheckCode,
+  hasCertCheckCode,
+  formatCertNumber,
   getBackupData,
   restoreFromBackup
 } from './firebase-init.js';
@@ -562,6 +569,7 @@ function renderSidebar() {
   customNav.innerHTML = '';
   [
     ['enquiries', 'Enquiries'],
+    ['certificates', 'Certificates'],
     ['media', 'Media Library'],
     ['backup', 'Backup & Tools']
   ].forEach(([id, label]) => {
@@ -581,6 +589,7 @@ function renderActivePane() {
   main.innerHTML = '';
 
   if (state.activeCustomPane === 'enquiries') return renderEnquiriesPane(main);
+  if (state.activeCustomPane === 'certificates') return renderCertificatesPane(main);
   if (state.activeCustomPane === 'media') return renderMediaPane(main);
   if (state.activeCustomPane === 'backup') return renderBackupPane(main);
 
@@ -929,6 +938,230 @@ async function renderEnquiriesPane(main) {
 // ===========================================================
 // Custom pane: Media Library
 // ===========================================================
+
+/* ---------------------------------------------------------
+   CERTIFICATES
+   Issue, edit, revoke and bulk-import certificates. The public
+   verify.html page reads these one at a time by number.
+   --------------------------------------------------------- */
+async function renderCertificatesPane(main) {
+  main.append(el('h1', { class: 'pane__title' }, 'Certificates'));
+
+  const intro = el('p', { class: 'pane__hint' },
+    'Anyone can check a number at verify.html. They can only look one up at a time — the list itself stays private.');
+  main.append(intro);
+
+  // ---- issue / edit form -------------------------------------------------
+  const form = el('form', { class: 'card cert-form' });
+  const body = el('div', { class: 'card__body' });
+  const F = (name, label, type = 'text', placeholder = '') => {
+    const wrap = el('label', { class: 'field' });
+    wrap.append(el('span', { class: 'field__label' }, label));
+    const i = el('input', { name, type, placeholder, autocomplete: 'off' });
+    wrap.append(i);
+    return { wrap, input: i };
+  };
+  const fNum = F('number', 'Certificate number', 'text', 'CPT0706248A01');
+  // New numbers get a random check code so the sequence can't be walked.
+  const codeBtn = el('button', { type: 'button', class: 'btn-sm' }, 'Add check code');
+  const codeRow = el('div', { class: 'cert-form__codrow' }, [codeBtn,
+    el('span', { class: 'pane__hint' },
+      'Five random characters, so nobody can guess a number by counting up from another one. Print the full number, dash included.')]);
+  fNum.wrap.append(codeRow);
+  codeBtn.addEventListener('click', () => {
+    const base = fNum.input.value.trim();
+    if (!base) { toast('Type the certificate number first, then add the check code.', true); fNum.input.focus(); return; }
+    if (hasCertCheckCode(base)) { toast('That number already ends in a check code.', true); return; }
+    fNum.input.value = addCertCheckCode(base);
+    fNum.input.focus();
+  });
+  const fName = F('name', 'Student name', 'text', 'Full name as printed');
+  const fCourse = F('course', 'Course', 'text', 'Certified Personal Trainer');
+  const fIssued = F('issued', 'Issued', 'date');
+  const fExpires = F('expires', 'Valid until', 'date');
+
+  const statusWrap = el('label', { class: 'field' });
+  statusWrap.append(el('span', { class: 'field__label' }, 'Status'));
+  const fStatus = el('select', { name: 'status' });
+  fStatus.append(el('option', { value: 'valid' }, 'Valid'), el('option', { value: 'revoked' }, 'Revoked'));
+  statusWrap.append(fStatus);
+
+  body.append(fNum.wrap, fName.wrap, fCourse.wrap, fIssued.wrap, fExpires.wrap, statusWrap);
+  const saveBtn = el('button', { type: 'submit', class: 'btn-sm btn-sm--go' }, 'Save certificate');
+  const clearBtn = el('button', { type: 'button', class: 'btn-sm' }, 'Clear');
+  body.append(el('div', { class: 'cert-form__actions' }, [saveBtn, clearBtn]));
+  form.append(el('div', { class: 'card__head' }, [el('h2', {}, 'Issue or update')]), body);
+  main.append(form);
+
+  const reset = () => {
+    [fNum, fName, fCourse, fIssued, fExpires].forEach((f) => { f.input.value = ''; });
+    fStatus.value = 'valid';
+    fNum.input.disabled = false;
+  };
+  clearBtn.addEventListener('click', reset);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const number = normaliseCertNumber(fNum.input.value);
+    if (!number) { toast('A certificate number is required.', true); fNum.input.focus(); return; }
+    if (!fName.input.value.trim()) { toast('A student name is required.', true); fName.input.focus(); return; }
+    if (!fNum.input.disabled && !hasCertCheckCode(number) &&
+        !confirm('This number has no check code, so it can be guessed by counting up from another certificate.\n\nSave it anyway?')) {
+      return;
+    }
+    saveBtn.disabled = true;
+    try {
+      await saveCertificate({
+        number,
+        name: fName.input.value.trim(),
+        course: fCourse.input.value.trim(),
+        issued: fIssued.input.value,
+        expires: fExpires.input.value,
+        status: fStatus.value
+      });
+      toast('Saved ' + number);
+      reset();
+      await load();
+    } catch (err) {
+      toast(err.message || 'Could not save that certificate.', true);
+    } finally {
+      saveBtn.disabled = false;
+    }
+  });
+
+  // ---- bulk import -------------------------------------------------------
+  const importCard = el('div', { class: 'card' });
+  importCard.append(el('div', { class: 'card__head' }, [el('h2', {}, 'Import from CSV')]));
+  const importBody = el('div', { class: 'card__body' });
+  importBody.append(el('p', { class: 'pane__hint' },
+    'One certificate per line: number, name, course, issued (YYYY-MM-DD), valid until (YYYY-MM-DD). A header row is skipped automatically.'));
+  const file = el('input', { type: 'file', accept: '.csv,text/csv' });
+  const importStatus = el('p', { class: 'pane__hint' }, '');
+  importBody.append(file, importStatus);
+  importCard.append(importBody);
+  main.append(importCard);
+
+  file.addEventListener('change', async () => {
+    const f = file.files && file.files[0];
+    if (!f) return;
+    const text = await f.text();
+    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (lines.length && /number/i.test(lines[0]) && /name/i.test(lines[0])) lines.shift();
+    let ok = 0; const failed = [];
+    for (const line of lines) {
+      // split on commas that are not inside quotes
+      const cols = (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || [])
+        .map((c) => c.replace(/,$/, '').trim().replace(/^"|"$/g, '').replace(/""/g, '"'));
+      const [number, name, course, issued, expires] = cols;
+      if (!normaliseCertNumber(number) || !String(name || '').trim()) { failed.push(line.slice(0, 40)); continue; }
+      try {
+        await saveCertificate({ number, name, course, issued, expires, status: 'valid' });
+        ok++;
+        importStatus.textContent = 'Imported ' + ok + ' of ' + lines.length + '…';
+      } catch (err) {
+        failed.push(line.slice(0, 40));
+      }
+    }
+    importStatus.textContent = 'Imported ' + ok + ' certificate(s).' +
+      (failed.length ? ' ' + failed.length + ' row(s) skipped.' : '');
+    toast('Imported ' + ok + ' certificate(s)' + (failed.length ? ', ' + failed.length + ' skipped' : ''), failed.length > 0);
+    file.value = '';
+    await load();
+  });
+
+  // ---- existing certificates --------------------------------------------
+  const toolbar = el('div', { class: 'toolbar' });
+  const refreshBtn = el('button', { type: 'button', class: 'btn-sm' }, 'Refresh');
+  const csvBtn = el('button', { type: 'button', class: 'btn-sm' }, 'Export CSV');
+  const search = el('input', { type: 'search', class: 'cert-search', placeholder: 'Filter by number, name or course' });
+  toolbar.append(refreshBtn, csvBtn, search);
+  main.append(toolbar);
+
+  const list = el('div', { class: 'enquiry-list' }, 'Loading…');
+  main.append(list);
+
+  let rows = [];
+
+  async function load() {
+    list.textContent = 'Loading…';
+    rows = await listCertificates();
+    draw();
+  }
+
+  function draw() {
+    const q = search.value.trim().toLowerCase();
+    const shown = q
+      ? rows.filter((r) => [r.number, r.name, r.course].join(' ').toLowerCase().includes(q))
+      : rows;
+    list.innerHTML = '';
+    if (!rows.length) { list.append(el('p', {}, 'No certificates yet.')); return; }
+    if (!shown.length) { list.append(el('p', {}, 'Nothing matches that filter.')); return; }
+
+    shown.forEach((r) => {
+      const revoked = r.status === 'revoked';
+      const card = el('div', { class: 'enquiry-card' + (revoked ? ' is-handled' : '') });
+      card.append(
+        el('div', { class: 'enquiry-card__head' }, [
+          el('b', {}, r.name || '(no name)'),
+          el('span', { class: 'enquiry-card__date' }, formatCertNumber(r.number))
+        ]),
+        el('div', { class: 'enquiry-card__row' }, [
+          el('span', { class: 'tag' }, r.course || '—'),
+          el('span', {}, (r.issued || '—') + ' → ' + (r.expires || '—')),
+          el('span', { class: 'tag' }, revoked ? 'Revoked' : 'Valid')
+        ])
+      );
+      const actions = el('div', { class: 'enquiry-card__actions' });
+
+      const editBtn = el('button', { type: 'button', class: 'btn-sm' }, 'Edit');
+      editBtn.addEventListener('click', () => {
+        fNum.input.value = formatCertNumber(r.number); fNum.input.disabled = true;
+        fName.input.value = r.name || '';
+        fCourse.input.value = r.course || '';
+        fIssued.input.value = r.issued || '';
+        fExpires.input.value = r.expires || '';
+        fStatus.value = revoked ? 'revoked' : 'valid';
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      const toggleBtn = el('button', { type: 'button', class: 'btn-sm' }, revoked ? 'Restore' : 'Revoke');
+      toggleBtn.addEventListener('click', async () => {
+        if (!revoked && !confirm('Revoke ' + r.number + '? The public check will show it as withdrawn.')) return;
+        try {
+          await saveCertificate({ ...r, status: revoked ? 'valid' : 'revoked' });
+          toast(revoked ? 'Restored ' + r.number : 'Revoked ' + r.number);
+          await load();
+        } catch (err) { toast(err.message || 'Could not update that certificate.', true); }
+      });
+
+      const delBtn = el('button', { type: 'button', class: 'btn-sm btn-sm--danger' }, 'Delete');
+      delBtn.addEventListener('click', async () => {
+        if (!confirm('Delete ' + r.number + ' permanently? Revoking is usually better — it keeps the record and tells people it was withdrawn.')) return;
+        try {
+          await deleteCertificate(r.number);
+          toast('Deleted ' + r.number);
+          await load();
+        } catch (err) { toast(err.message || 'Could not delete that certificate.', true); }
+      });
+
+      const viewLink = el('a', { class: 'btn-sm', href: 'verify.html?id=' + encodeURIComponent(r.number), target: '_blank', rel: 'noopener' }, 'Check');
+
+      actions.append(editBtn, toggleBtn, viewLink, delBtn);
+      card.append(actions);
+      list.append(card);
+    });
+  }
+
+  search.addEventListener('input', draw);
+  refreshBtn.addEventListener('click', load);
+  csvBtn.addEventListener('click', () => {
+    const head = 'number,name,course,issued,expires,status';
+    const body2 = rows.map((r) => [formatCertNumber(r.number), r.name, r.course, r.issued, r.expires, r.status || 'valid'].map(csvEscape).join(','));
+    downloadFile('nfta-certificates.csv', [head, ...body2].join('\n'), 'text/csv');
+  });
+
+  await load();
+}
 
 async function renderMediaPane(main) {
   main.append(el('h1', { class: 'pane__title' }, 'Media Library'));
